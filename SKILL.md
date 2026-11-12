@@ -1,6 +1,8 @@
 ---
 name: csdn-learning-article-style
-description: Use when writing, rewriting, or polishing Chinese CSDN technical learning articles, especially when adapting supplied articles, PDFs, screenshots, videos, transcripts, or practice notes into a technical blog.
+description: Use when writing, rewriting, or polishing Chinese CSDN technical learning articles with a conversational teaching voice, especially when adapting supplied articles, PDFs, screenshots, videos, transcripts, or practice notes into a technical blog.
+metadata:
+  version: "1.1.0"
 ---
 
 # CSDN Learning Article Style
@@ -59,6 +61,7 @@ Use this skill when the main teaching object is an algorithm, Agent system, fram
 - Write the preface as one compact Markdown blockquote, usually 1-3 short paragraphs. Start from the reader's concrete problem, question, target result, or failure symptom; then state the article's scope and what the reader will understand or be able to do. Do not use generic greetings, repeat the title, preview every section mechanically, or place the main technical explanation in the preface.
 - Wrap the title and every section heading in `<font color="#1677FF">...</font>` while preserving Markdown heading levels, unless the user explicitly requests another color.
 - Prefer plain Chinese and concrete wording. Explain terms when needed, advance one point per paragraph, and connect sections by explaining what is settled and what remains. Use selective bold conclusions and bullets for genuinely parallel items; avoid fragmented one-sentence paragraphs, dense micro-headings, and emphasis on every sentence.
+- Default to a natural spoken teaching voice. Before drafting or polishing prose, read and apply [references/conversational-teaching.md](references/conversational-teaching.md) for reader questions, concrete scenarios, author judgment, sentence rhythm, and designated style examples. Follow any more specific voice the user requests.
 - Do not automatically append interview scripts, common mistakes, verification sections, or fixed closing templates unless requested or materially useful.
 - Use short real code blocks only when exact syntax matters. TOML, JSON, and YAML examples must parse under the validator; use obvious placeholders instead of real credentials.
 - Keep code and its explanation adjacent. Explain functions by responsibility and data flow rather than turning every symbol into a section.
@@ -98,6 +101,7 @@ Before delivery, verify all of the following:
 - The latest user instruction was routed correctly: topic-and-outline proposal versus confirmed complete draft.
 - The heading list fits the knowledge structure and preserves the topic, scope, and main sequence of any confirmed outline; meaning-preserving wording changes are allowed unless exact wording was requested.
 - The reader outcome is clear, key reasoning has no unexplained jumps, and practical instructions provide enough input, expected results, and interpretation for the intended scope. Passing the format validator does not establish teaching quality.
+- The prose passes the conversational reading checks in `references/conversational-teaching.md`; concrete explanations, evidence, and exact technical identifiers remain intact.
 - Volatile technical claims are supported by current authoritative sources, with official links in the article where readers need them.
 - The author line, opening order, compact blockquoted `前言`, and `#1677FF` headings satisfy the article contract.
 - Every referenced local image exists, has a complete entry in `assets/image-contracts.yml`, and passed constraint, readability, and semantic inspection at original and target display sizes.

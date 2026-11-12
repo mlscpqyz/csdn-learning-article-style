@@ -2,6 +2,8 @@
 
 Choose by the reader's intended learning outcome, not the source format. These are optional explanation routes, not fixed heading templates. Use only the matching guidance; short topics need not fill every stage.
 
+Connect sections through real dependencies: explain what raises the current question and which remaining consequence motivates the next section. When a design introduces a cost, use that cost to motivate the relevant follow-up mechanism. Include its operating conditions and consequences where they change understanding; let the topic determine the sequence.
+
 ## Knowledge, Mechanism, Or Source-Code Explanation
 
 Typical route: concrete problem → necessary background → mechanism → worked example → conditions and application.
@@ -9,6 +11,8 @@ Typical route: concrete problem → necessary background → mechanism → worke
 Make the difficult inference explicit: why the mechanism is needed, what information or state changes, and how that causes the result. Show useful intermediate states instead of jumping from input to answer. Reuse objects within one mechanism; use a different example when it explains a different problem better.
 
 For source reading, organize around responsibilities, data flow, state transitions, or dependencies rather than a file/function inventory. Explain identifiers near their role. Introduce an analogy only when it clarifies a relationship, then map it back to the real objects and state its limits.
+
+For a key code excerpt, explain the design reason and its effect on subsequent processing as well as its immediate behavior. Ground engineering judgments in the shown behavior and state the conditions under which the judgment holds.
 
 ## Algorithm Article
 
