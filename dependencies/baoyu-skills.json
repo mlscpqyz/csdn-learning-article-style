@@ -1,0 +1,20 @@
+{
+  "repository": "JimLiu/baoyu-skills",
+  "revision": "ca703c2d7c2c4399a1dc0cf82224f8551e05a96d",
+  "codex_frontmatter": {
+    "upstream_version_field": "version",
+    "installed_version_field": "metadata.version"
+  },
+  "skills": [
+    {
+      "name": "baoyu-article-illustrator",
+      "path": "skills/baoyu-article-illustrator",
+      "preferences": "preferences/baoyu-article-illustrator/EXTEND.md"
+    },
+    {
+      "name": "baoyu-infographic",
+      "path": "skills/baoyu-infographic",
+      "preferences": "preferences/baoyu-infographic/EXTEND.md"
+    }
+  ]
+}

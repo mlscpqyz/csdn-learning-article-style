@@ -2,7 +2,7 @@
 name: csdn-learning-article-style
 description: Use when writing, rewriting, or polishing Chinese CSDN technical learning articles with a conversational teaching voice, especially when adapting supplied articles, PDFs, screenshots, videos, transcripts, or practice notes into a technical blog.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # CSDN Learning Article Style
@@ -81,7 +81,7 @@ Every included image must visibly answer a reader question. For a complete long-
 
 The cover must communicate the article's central question or conclusion. A generic desk, laptop, code, document, or abstract technology scene is decorative unless it also carries a readable thesis, comparison, decision, or concrete result.
 
-For Chinese technical articles, use Chinese explanatory text and retain English only for exact technical identifiers such as API names, config keys, file names, and directory names. Use deterministic rendering when exact labels, topology, or branches matter; use generated raster illustration only when exact wording is not required.
+For Chinese technical articles, use Chinese explanatory text and retain English only for exact technical identifiers such as API names, config keys, file names, and directory names. For article illustrations, knowledge graphics, and flowcharts, use `baoyu-article-illustrator` or `baoyu-infographic` with the shared Chinese educational hand-drawn style in [references/baoyu-visuals.md](references/baoyu-visuals.md). Generate through the available native `imagegen` tool and inspect every label, number, and relationship before acceptance. Use deterministic rendering when the user specifically requests an editable code-native diagram.
 
 For operational generation, fallback, contract format, semantic review, and publish compatibility, follow [references/images-and-rendering.md](references/images-and-rendering.md). The non-negotiable rule is: **generate, inspect, approve, and copy an asset before writing its Markdown reference.**
 

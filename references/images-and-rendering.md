@@ -12,7 +12,7 @@ images:
     purpose: 回答 Codex 为什么需要按角色分配模型
     visible_information: 主模型、Review、子 Agent 及各自职责
     takeaway: 强模型负责决策，轻量模型承担边界明确的工作
-    render_mode: deterministic-diagram
+    render_mode: generated-raster
     language_policy: 中文优先，仅保留精确技术标识
     complexity_budget: 一个核心结论，三个主要信息块
     constraint_validation: pending
@@ -22,18 +22,18 @@ images:
 
 All fields are required for new article assets. Set the three validation fields to `passed` only after inspecting the candidate. Legacy four-field contracts remain readable but produce a migration warning and cannot pass a strict complete-draft check.
 
-## Choose By Precision Need
+## Choose The Image Workflow
 
-Choose the rendering mode from the information that must remain exact:
+For article illustrations and knowledge graphics, read [baoyu-visuals.md](baoyu-visuals.md), then use the selected Baoyu skill for visual planning and image generation. Choose the rendering mode by the requested deliverable:
 
 | Visual need | `render_mode` |
 | --- | --- |
-| Exact labels, Chinese text, arrows, branches, or topology | `deterministic-diagram` |
-| Illustrative cover without exact wording | `generated-raster` |
+| Article illustration, knowledge graphic, mechanism diagram, flowchart, or visual cover | `generated-raster` |
+| User explicitly requests an editable code-native diagram | `deterministic-diagram` |
 | Product or source UI evidence | `screenshot` |
 | Modification of a user-supplied or accepted asset | `edited-asset` |
 
-For CSDN, produce an inspected PNG. Keep SVG only when the target explicitly supports it. If the chosen route fails, move to another route that still preserves the required information; do not insert a broken reference or treat alt text as a diagram.
+For CSDN, produce an inspected PNG. Keep SVG only when the target explicitly supports it. Correct image-generation defects through a revised prompt and regeneration. Preserve the selected style and language throughout the article, and report unavailable generation tools accurately.
 
 ## Language And Complexity
 
