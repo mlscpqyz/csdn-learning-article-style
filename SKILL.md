@@ -2,12 +2,14 @@
 name: csdn-learning-article-style
 description: Use when writing, rewriting, or polishing Chinese CSDN technical learning articles with a conversational teaching voice, especially when adapting supplied articles, PDFs, screenshots, videos, transcripts, or practice notes into a technical blog.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # CSDN Learning Article Style
 
 Helper script paths are relative to this installed skill directory. Pass article and output paths explicitly; do not resolve scripts against the project working directory.
+
+When updating this skill, follow the [repository's versioning instructions](https://github.com/mlscpqyz/csdn-learning-article-style/blob/main/README.md). Increment `metadata.version` on each update and preserve all existing version tags.
 
 ## Core Principle
 
@@ -41,7 +43,7 @@ Use this skill when the main teaching object is an algorithm, Agent system, fram
 ## Full-Draft Workflow
 
 1. Read the supplied material before proposing a topic or drafting. For PDFs or image-based references, inspect representative pages when layout matters. For video or transcript input, follow the source-adaptation guidance in [references/article-patterns.md](references/article-patterns.md), including verification against key frames when available.
-2. Establish the reader outcome and extract claims, reasoning, evidence, tradeoffs, and examples. Separate necessary prerequisites from repetition or mechanical operations. Preserve the source's meaning and distinguish source conclusions, author interpretation, and actual observations. Present the resulting topic and compact outline to the user, then wait for confirmation before continuing this workflow.
+2. Establish the reader outcome and extract claims, reasoning, evidence, tradeoffs, and examples. Separate necessary prerequisites from repetition or mechanical operations. Preserve the source's meaning and distinguish source conclusions, author interpretation, and actual observations. For source-based articles, complete the topic and outline check below before presenting the proposal or drafting an article for which the user explicitly waived outline confirmation. After presenting the proposal, wait for confirmation before continuing this workflow.
 3. Read the matching type in [references/article-patterns.md](references/article-patterns.md). Choose the sequence by learning purpose; do not impose one structure on knowledge explanations, practice, debugging, and comparisons.
 4. If the source contains model names, prices, configuration keys, API behavior, Provider behavior, commands, paths, or version claims, read and follow [references/sources-and-fact-checking.md](references/sources-and-fact-checking.md) before drafting those claims.
 5. Run `scripts/prepare_article.py` before writing a complete draft. Use `<workspace>/csdn` as the preferred root and `<workspace>/.codex-artifacts/csdn` as the fallback unless the user chose another writable location.
@@ -49,6 +51,12 @@ Use this skill when the main teaching object is an algorithm, Agent system, fram
 7. Draft to the prepared Markdown path. Allocate space by understanding value: slow down at difficult reasoning, abbreviate familiar setup, and remove repetition. Include code, experiments, or a full project only when they advance the reader outcome.
 8. Validate complete drafts with `python -X utf8 scripts/validate_article.py <article> --min-images <planned-count> --warnings-as-errors`; use 3 for the standard long-form visual plan. When the planned count is below 3, also pass `--visual-exception "<specific reason>"`. The validator rejects a reduced count without this rationale. Add `--contracts <article-dir>/assets/image-contracts.yml` when images exist, each final heading with `--heading` (including meaning-preserving polish of confirmed headings), and `--require-official-sources` when volatile OpenAI or Codex claims appear. This flag provides only an OpenAI-oriented link check; verify other products against their own authoritative sources manually, and inspect claim-to-source support for every product. Never lower the planned count merely to pass validation.
 9. Perform the skim, continuous-reading, and practical-use checks in [references/layout-and-delivery.md](references/layout-and-delivery.md), in addition to inspecting Markdown and images. Report the file path, assets, validation result, warnings, and any fallback used. Do not dump the whole article into chat unless requested.
+
+### Check the topic and outline against the source
+
+1. Read the source title, introduction, body, and conclusion when available. Identify the question the author addresses, their main claim, and which parts develop that claim or illustrate it with evidence or examples. Do this before choosing a teaching example.
+2. Check that the proposed title covers the source's central question and that the outline preserves the core claims, conditions, and judgments needed to answer it. Follow any narrower scope the user explicitly requests. Use each case study or added example to teach the claim it supports.
+3. Temporarily set aside tool names and supporting examples. Check whether the remaining title and headings still address the central question at the agreed scope. Keep a tool name when the source or the user makes the tool itself the subject. Revise the title or outline if it only follows a supporting example or leaves a core claim without a section.
 
 ## Article Contract
 
