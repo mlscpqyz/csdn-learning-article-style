@@ -2,7 +2,7 @@
 name: csdn-learning-article-style
 description: Use when writing, rewriting, or polishing Chinese CSDN technical learning articles with a conversational teaching voice, especially when adapting supplied articles, PDFs, screenshots, videos, transcripts, or practice notes into a technical blog.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # CSDN Learning Article Style
@@ -50,12 +50,12 @@ Use this skill when the main teaching object is an algorithm, Agent system, fram
 6. Read [references/layout-and-delivery.md](references/layout-and-delivery.md). Before drafting, choose either the standard three-visual plan or a smaller documented plan. A plan below three visuals requires a concrete reason tied to the article's length or teaching needs; convenience, time, or the ability to pass validation are not valid reasons. When visuals are needed, also read [references/images-and-rendering.md](references/images-and-rendering.md), write `assets/image-contracts.yml`, and generate accepted assets before inserting Markdown references.
 7. Draft to the prepared Markdown path. Allocate space by understanding value: slow down at difficult reasoning, abbreviate familiar setup, and remove repetition. Include code, experiments, or a full project only when they advance the reader outcome.
 8. Validate complete drafts with `python -X utf8 scripts/validate_article.py <article> --min-images <planned-count> --warnings-as-errors`; use 3 for the standard long-form visual plan. When the planned count is below 3, also pass `--visual-exception "<specific reason>"`. The validator rejects a reduced count without this rationale. Add `--contracts <article-dir>/assets/image-contracts.yml` when images exist, each final heading with `--heading` (including meaning-preserving polish of confirmed headings), and `--require-official-sources` when volatile OpenAI or Codex claims appear. This flag provides only an OpenAI-oriented link check; verify other products against their own authoritative sources manually, and inspect claim-to-source support for every product. Never lower the planned count merely to pass validation.
-9. Perform the skim, continuous-reading, and practical-use checks in [references/layout-and-delivery.md](references/layout-and-delivery.md), in addition to inspecting Markdown and images. Report the file path, assets, validation result, warnings, and any fallback used. Do not dump the whole article into chat unless requested.
+9. Perform the reader-centered checks in [references/layout-and-delivery.md](references/layout-and-delivery.md) on the assembled draft. Revise any passage or figure that fails, then rerun affected checks. Report the file path, assets, validation result, warnings, and any fallback used. Do not dump the whole article into chat unless requested.
 
 ### Check the topic and outline against the source
 
 1. Read the source title, introduction, body, and conclusion when available. Identify the question the author addresses, their main claim, and which parts develop that claim or illustrate it with evidence or examples. Do this before choosing a teaching example.
-2. Check that the proposed title covers the source's central question and that the outline preserves the core claims, conditions, and judgments needed to answer it. Follow any narrower scope the user explicitly requests. Use each case study or added example to teach the claim it supports.
+2. For each core section, map the reader's question to the source evidence and the explanation it supports. Check that this map fulfills the title's specific promises about scope, depth, numbers, or results. Revise a title whose promise exceeds the evidence, and attribute a reported number at the point of use. Preserve the core claims, conditions, and judgments at the scope the user requests.
 3. Temporarily set aside tool names and supporting examples. Check whether the remaining title and headings still address the central question at the agreed scope. Keep a tool name when the source or the user makes the tool itself the subject. Revise the title or outline if it only follows a supporting example or leaves a core claim without a section.
 
 ## Article Contract
@@ -108,7 +108,7 @@ Before delivery, verify all of the following:
 - The topic and outline were presented before drafting, and the user explicitly confirmed them or explicitly waived the gate before a complete draft was created.
 - The latest user instruction was routed correctly: topic-and-outline proposal versus confirmed complete draft.
 - The heading list fits the knowledge structure and preserves the topic, scope, and main sequence of any confirmed outline; meaning-preserving wording changes are allowed unless exact wording was requested.
-- The reader outcome is clear, key reasoning has no unexplained jumps, and practical instructions provide enough input, expected results, and interpretation for the intended scope. Passing the format validator does not establish teaching quality.
+- The title's promises have evidence, and a reader can trace the main mechanism through concrete inputs, decisions, intermediate results, and follow-up consequences. Verify practical instructions at the intended scope. Passing the format validator does not establish teaching quality.
 - The prose passes the conversational reading checks in `references/conversational-teaching.md`; concrete explanations, evidence, and exact technical identifiers remain intact.
 - Volatile technical claims are supported by current authoritative sources, with official links in the article where readers need them.
 - The author line, opening order, compact blockquoted `前言`, and `#1677FF` headings satisfy the article contract.

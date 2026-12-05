@@ -24,11 +24,13 @@ When imitating a PDF or screenshot, reproduce reading rhythm rather than exact t
 
 Review these separately from mechanical validation:
 
-1. **Skim:** Do the title, headings, and emphasized statements reveal the problem, route, and benefit without promising more than the body delivers?
-2. **Continuous reading:** Can a reader with the stated prerequisites follow the inference? Fix unexplained terms, missing intermediate steps, abrupt transitions, and repetition. Slow down at the actual difficulty instead of giving every section equal space. Apply the conversational reading checks in [conversational-teaching.md](conversational-teaching.md) to representative explanatory passages and transitions.
+1. **Skim:** Point to the passage and source evidence that fulfill each specific promise in the title. Bring the title or body into agreement before delivery.
+2. **Continuous reading:** Trace one concrete object through the article's hardest explanation. The text should show what was found, which decision followed, and which new question or risk that decision raised. Fix unexplained jumps and tool-by-tool passages where the tool names carry the sequence. Apply [conversational-teaching.md](conversational-teaching.md) to the revised passages.
 3. **Practical use, when relevant:** Are necessary inputs, environment assumptions, operations, expected or observed results, and interpretation available? Can readers distinguish successful execution from proof of the intended claim?
 
 Inspect the first screen and representative dense sections at desktop and mobile reading widths when a renderer is available. Check code width, image legibility, and scrolling burden. Do not report source inspection or a local render as CSDN platform preview. Report visual or platform checks that remain unavailable accurately.
+
+Inspect each figure beside its surrounding paragraph. Point to the specific relationship a reader can understand faster by looking at it. If the image repeats the passage with limited visual help, or its size interrupts the reading flow, revise the composition and check it again.
 
 ## Output Preflight
 

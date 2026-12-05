@@ -41,6 +41,8 @@ For a Chinese article, explanatory labels and conclusions are Chinese-first. Pre
 
 Each image answers one reader question and communicates one main takeaway. The default cover budget is one conclusion and no more than three major information blocks. Mechanism diagrams may exceed three blocks when the real topology requires it, but remove any element that does not change the takeaway.
 
+In `visible_information`, name the concrete objects and the relationship the reader should see, such as the same message appearing in two time windows or the evidence attached to two different versions. Use a visual form that exposes that relationship at a glance. Change the composition if the candidate is a tall sequence of generic labels or restates the nearby prose. Check the selected style against the actual rendered picture before marking constraint validation as passed.
+
 Plan image roles during outlining. The long-form default is at least three distinct explanatory visuals, with explicit exceptions and user-agreed counts governed by the main skill. Choose roles from the actual difficulties, for example:
 
 - a cover or overview establishes the central question or conclusion;
