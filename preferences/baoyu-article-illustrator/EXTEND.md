@@ -10,7 +10,7 @@ preferred_style:
 preferred_palette: macaron
 language: zh
 default_output_dir: illustrations-subdir
-preferred_image_backend: auto
+preferred_image_backend: codex-imagegen
 generation_batch_size: 4
 custom_styles: []
 ---

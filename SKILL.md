@@ -2,7 +2,7 @@
 name: csdn-learning-article-style
 description: Use when writing, rewriting, or polishing Chinese CSDN technical learning articles with a conversational teaching voice, especially when adapting supplied articles, PDFs, screenshots, videos, transcripts, or practice notes into a technical blog.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # CSDN Learning Article Style
@@ -14,6 +14,8 @@ When updating this skill, follow the [repository's versioning instructions](http
 ## Core Principle
 
 Write a teaching article, not a README, transcript, source dump, or lightly paraphrased reference. Understand the supplied material, verify technical facts that can change, and rebuild the useful knowledge into a reader-facing article.
+
+基于参考文章、视频或逐字稿写作时，先理解并内化其中的思想观点、技术机制与工程经验，再用当前作者自己的技术视角直接组织成文；正文中不要出现“原分享”“原复盘”“原作者”“原文提到”“这份逐字稿”等二手转述套话，避免文章读起来像搬运或摘抄。同时守住事实边界：不将他人具体个人经历、公司面试或未实测数据冒充为亲历，而是自然转化为通用场景或典型工程案例来讲解。
 
 The default deliverable for a complete article is a local Typora-friendly Markdown file with purposeful visuals as appropriate. Chat-only prose is not a substitute for that artifact.
 
@@ -89,7 +91,7 @@ Every included image must visibly answer a reader question. For a complete long-
 
 The cover must communicate the article's central question or conclusion. A generic desk, laptop, code, document, or abstract technology scene is decorative unless it also carries a readable thesis, comparison, decision, or concrete result.
 
-For Chinese technical articles, use Chinese explanatory text and retain English only for exact technical identifiers such as API names, config keys, file names, and directory names. For article illustrations, knowledge graphics, and flowcharts, use `baoyu-article-illustrator` or `baoyu-infographic` with the shared Chinese educational hand-drawn style in [references/baoyu-visuals.md](references/baoyu-visuals.md). Generate through the available native `imagegen` tool and inspect every label, number, and relationship before acceptance. Use deterministic rendering when the user specifically requests an editable code-native diagram.
+For Chinese technical articles, use Chinese explanatory text and retain English only for exact technical identifiers such as API names, config keys, file names, and directory names. For article illustrations, knowledge graphics, and flowcharts, use `baoyu-article-illustrator` or `baoyu-infographic` with the shared Chinese educational hand-drawn style in [references/baoyu-visuals.md](references/baoyu-visuals.md). 生图时必须调用 **GPT 图像生成能力**（即 `codex-imagegen` / Codex 内置 `image_gen` 工具）：在 Codex 运行时直接调用内置 `imagegen`（`image_gen`）；在 Antigravity / Gemini 等非 Codex 运行时，通过 `codex exec` 调用本地已登录 Codex CLI 的内置 GPT `image_gen` 工具生成图片，不得擅自改用 Gemini `image-generator` 或其他非 GPT 生图后端（除非用户明确同意降级）。Inspect every label, number, and relationship before acceptance. Use deterministic rendering when the user specifically requests an editable code-native diagram.
 
 For operational generation, fallback, contract format, semantic review, and publish compatibility, follow [references/images-and-rendering.md](references/images-and-rendering.md). The non-negotiable rule is: **generate, inspect, approve, and copy an asset before writing its Markdown reference.**
 

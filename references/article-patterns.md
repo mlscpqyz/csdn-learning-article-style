@@ -47,7 +47,7 @@ For supplied articles, screenshots, PDFs, videos, transcripts, or practice notes
 - prerequisites to fill and optional details to shorten or link;
 - repetition, chatter, and mechanical operations to omit when irrelevant.
 
-Then choose one of the routes above. Preserve the source's meaning while ordering by what readers need to understand next. Source order, lecture timestamps, or experiment chronology need not become the table of contents. Attribute sources and distinguish their conclusions from your interpretation and observations; do not turn someone else's experience or hypothetical data into your own experiment.
+Then choose one of the routes above. Preserve the source's meaning while ordering by what readers need to understand next. Source order, lecture timestamps, or experiment chronology need not become the table of contents. Internalize the source's ideas, reasoning, and technical mechanisms and present them directly in the article's own teaching voice; do not litter the prose with second-hand meta-attribution such as “原分享”“原复盘”“原作者”“逐字稿” that makes the article read like a copy or summary. Keep factual boundaries intact: never turn someone else's personal experiences, private interviews, or hypothetical data into your own experiment—reframe concrete cases naturally as general scenarios or typical engineering examples, and place official documentation links in References when needed.
 
 If the requested article is mainly career advice or a personal opinion, follow the requested form and voice without imposing these technical-teaching routes or requiring a separate skill. For technical learning, use author judgment to clarify the knowledge rather than replacing it with an opinion essay.
 

@@ -4,7 +4,7 @@
 
 - 为文章确定配图位置，解释原理、流程、关系和比较时，使用已安装的 `baoyu-article-illustrator`，读取该技能的 `SKILL.md` 和当前类型、风格所需的参考文件。
 - 将一个知识主题组织成独立信息图时，使用已安装的 `baoyu-infographic`，按照内容选择布局，读取对应布局和风格规范。
-- 在 Codex 中调用原生 `imagegen` 生成图片。完整提示词需要先保存到文件，图像生成工具接收该提示词的内容。
+- 默认且强制调用 **GPT** 生图（对应偏好 `preferred_image_backend: codex-imagegen`）：在 Codex 中直接调用内置 `imagegen`（`image_gen`）；在 Antigravity / 其他运行时中通过 `codex exec` 调起 Codex 内置 GPT `image_gen`（复用本机 ChatGPT 登录态，不依赖 `OPENAI_API_KEY`），完整提示词必须先落盘到 `illustrations/prompts/`，生成完成后从 `$CODEX_HOME/generated_images/` 复制候选 PNG 到文章目录 `illustrations/` 进行三段检查，验收通过后再复制到 `assets/`。未获用户明确同意不得改用其他非 GPT 后端。
 
 ## 默认风格
 
